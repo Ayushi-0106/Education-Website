@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - E-Learning</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="auth-page">
+        <div class="auth-container">
+            <h2>Welcome Back! 👋</h2>
+            <p class="subtitle">Login to access your courses</p>
+
+            <div class="error-message" id="errorMessage">
+                Invalid email or password. Please try again.
+            </div>
+
+            <form id="loginForm">
+                <div class="input-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" placeholder="Enter your email" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" placeholder="Enter your password" required>
+                </div>
+
+                <div class="options">
+                    <label class="remember">
+                        <input type="checkbox"> Remember me
+                    </label>
+                    <a href="#" class="forgot-link">Forgot Password?</a>
+                </div>
+
+                <button type="submit" class="btn-login">Login</button>
+
+                <p class="signup-link">
+                    Don't have an account? <a href="signup.html">Sign up here</a>
+                </p>
+
+                <div class="demo-credentials">
+                    <p>📝 Demo Credentials:</p>
+                    <p>Email: <span>student@college.com</span></p>
+                    <p>Password: <span>student123</span></p>
+                </div>
+
+                <div class="back-home">
+                    <a href="index.html">← Back to Home</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+   <script>
+    document.getElementById('loginForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        const email = document.getElementById('email').value;
+        const password = document.getElementById('password').value;
+        const errorDiv = document.getElementById('errorMessage');
+        
+        if(!email || !password) {
+            errorDiv.textContent = 'Please fill in all fields';
+            errorDiv.style.display = 'block';
+            return;
+        }
+        
+        // ✅ CHECK FROM LOCALSTORAGE FIRST
+        const savedUser = localStorage.getItem('user');
+        let loginSuccess = false;
+        
+        // Check if user exists in localStorage
+        if(savedUser) {
+            const user = JSON.parse(savedUser);
+            if(user.email === email && user.password === password) {
+                loginSuccess = true;
+            }
+        }
+        
+        // If not found, check demo credentials
+        if(!loginSuccess && email === 'student@college.com' && password === 'student123') {
+            loginSuccess = true;
+        }
+        
+        if(loginSuccess) {
+            // Save current logged in user
+            localStorage.setItem('currentUser', email);
+            alert('Login Successful! Welcome to E-Learning Hub.');
+            window.location.href = 'index.html';
+        } else {
+            errorDiv.textContent = 'Invalid email or password. Try signing up first or use demo credentials.';
+            errorDiv.style.display = 'block';
+        }
+    });
+
+    // Hide error when typing
+    document.getElementById('email').addEventListener('input', function() {
+        document.getElementById('errorMessage').style.display = 'none';
+    });
+
+    document.getElementById('password').addEventListener('input', function() {
+        document.getElementById('errorMessage').style.display = 'none';
+    });
+</script>
+</body>
+</html>

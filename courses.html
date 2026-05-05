@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Courses - E-Learning Hub</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Additional CSS for Courses Page */
+        .page-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .page-header h1 {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+
+        .page-header p {
+            font-size: 20px;
+            opacity: 0.9;
+        }
+
+        .course-filter {
+            background: white;
+            padding: 30px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 99;
+        }
+
+        .filter-options {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 12px 25px;
+            border: none;
+            background: #f0f2f5;
+            color: #555;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: #4a6cf7;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(74,108,247,0.3);
+        }
+
+        .all-courses {
+            padding: 60px 0;
+            background: #f8f9fa;
+        }
+
+        .course-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            height: 100%;
+        }
+
+        .course-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(74,108,247,0.2);
+        }
+
+        .course-image {
+            position: relative;
+            height: 220px;
+            overflow: hidden;
+        }
+
+        .course-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .course-card:hover .course-image img {
+            transform: scale(1.1);
+        }
+
+        .course-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: #4a6cf7;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 25px;
+            font-size: 12px;
+            font-weight: 600;
+            z-index: 2;
+        }
+
+        .course-badge.hot {
+            background: #ff6b6b;
+        }
+
+        .course-badge.new {
+            background: #51cf66;
+        }
+
+        .course-badge.bestseller {
+            background: #ff922b;
+        }
+
+        .course-info {
+            padding: 25px;
+        }
+
+        .course-category {
+            display: inline-block;
+            padding: 5px 12px;
+            background: #e7f5ff;
+            color: #4a6cf7;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .course-info h3 {
+            font-size: 22px;
+            margin-bottom: 10px;
+            color: #333;
+            line-height: 1.3;
+        }
+
+        .course-info h3 a {
+            text-decoration: none;
+            color: #333;
+            transition: color 0.3s;
+        }
+
+        .course-info h3 a:hover {
+            color: #4a6cf7;
+        }
+
+        .instructor-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .instructor-info img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .instructor-info span {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .course-meta {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+
+        .course-meta span {
+            color: #666;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .course-meta i {
+            color: #4a6cf7;
+        }
+
+        .rating {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+
+        .rating i {
+            color: #ffc107;
+        }
+
+        .rating span {
+            color: #666;
+            margin-left: 5px;
+        }
+
+        .price-section {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .current-price {
+            font-size: 28px;
+            font-weight: bold;
+            color: #4a6cf7;
+        }
+
+        .original-price {
+            font-size: 18px;
+            color: #999;
+            text-decoration: line-through;
+            margin-left: 10px;
+        }
+
+        .discount {
+            background: #ff6b6b;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .btn-enroll {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, #4a6cf7 0%, #6c63ff 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-enroll:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(74,108,247,0.3);
+        }
+
+        /* Search Bar */
+        .search-section {
+            background: white;
+            padding: 40px 0;
+        }
+
+        .search-box {
+            max-width: 600px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 18px 25px;
+            border: 2px solid #e0e0e0;
+            border-radius: 50px;
+            font-size: 16px;
+            transition: all 0.3s;
+            padding-right: 60px;
+        }
+
+        .search-box input:focus {
+            border-color: #4a6cf7;
+            outline: none;
+            box-shadow: 0 5px 20px rgba(74,108,247,0.1);
+        }
+
+        .search-box button {
+            position: absolute;
+            right: 5px;
+            top: 5px;
+            background: #4a6cf7;
+            color: white;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .search-box button:hover {
+            background: #3a5be4;
+            transform: scale(1.05);
+        }
+
+        /* Pagination */
+        .pagination-custom {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 50px;
+        }
+
+        .page-link-custom {
+            width: 45px;
+            height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: white;
+            border-radius: 8px;
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: all 0.3s;
+            border: 1px solid #e0e0e0;
+        }
+
+        .page-link-custom:hover,
+        .page-link-custom.active {
+            background: #4a6cf7;
+            color: white;
+            border-color: #4a6cf7;
+        }
+
+        @media (max-width: 768px) {
+            .page-header h1 {
+                font-size: 36px;
+            }
+            .filter-options {
+                gap: 10px;
+            }
+            .filter-btn {
+                padding: 8px 16px;
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation Bar (Bootstrap Navbar consistent with Home Page) -->
+    <nav class="navbar navbar-expand-lg bg-white shadow-sm sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold text-primary" href="index.html">
+                <i class="fas fa-graduation-cap"></i> E-Learning Hub
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="courses.html">Courses</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About Us</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                    <li class="nav-item"><a class="nav-link" href="blog.html">Blog</a></li>
+                </ul>
+                <div class="ms-3">
+                    <a href="login.html" class="btn btn-outline-primary me-2">Login</a>
+                    <a href="signup.html" class="btn btn-primary">Sign Up</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Explore Our Courses</h1>
+            <p>Discover thousands of courses taught by expert instructors</p>
+        </div>
+    </section>
+
+    <!-- Search Section -->
+    <section class="search-section">
+        <div class="container">
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Search for courses... (e.g., Web Development, Data Science)">
+                <button id="searchBtn"><i class="fas fa-search"></i></button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Course Filter -->
+    <section class="course-filter">
+        <div class="container">
+            <div class="filter-options">
+                <button class="filter-btn active" data-filter="all">All Courses</button>
+                <button class="filter-btn" data-filter="development">Development</button>
+                <button class="filter-btn" data-filter="design">Design</button>
+                <button class="filter-btn" data-filter="marketing">Marketing</button>
+                <button class="filter-btn" data-filter="business">Business</button>
+                <button class="filter-btn" data-filter="data-science">Data Science</button>
+                <button class="filter-btn" data-filter="photography">Photography</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- All Courses Grid (Using Bootstrap Grid) -->
+    <section class="all-courses">
+        <div class="container">
+            <div class="row g-4" id="courseContainer">
+                <!-- Course Card 1 - Web Development -->
+                <div class="col-md-6 col-lg-4 course-item" data-category="development">
+                    <div class="course-card">
+                        <div class="course-image">
+                            <img src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=500" alt="Web Development">
+                            <span class="course-badge hot">HOT</span>
+                        </div>
+                        <div class="course-info">
+                            <span class="course-category">Development</span>
+                            <h3><a href="#">The Complete Web Development Bootcamp 2024</a></h3>
+                            <div class="instructor-info">
+                                <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Instructor">
+                                <span>Dr. Angela Yu</span>
+                            </div>
+                            <div class="course-meta">
+                                <span><i class="far fa-clock"></i> 65 hours</span>
+                                <span><i class="far fa-file-video"></i> 450 lectures</span>
+                            </div>
+                            <div class="rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                                <span>(4.7) 125,432 students</span>
+                            </div>
+                            <div class="price-section">
+                                <div>
+                                    <span class="current-price">₹3,499</span>
+                                    <span class="original-price">₹12,999</span>
+                                </div>
+                                <span class="discount">73% OFF</span>
+                            </div>
+                            <button class="btn-enroll">Enroll Now</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Course Card 2 - Data Science -->
+                <div class="col-md-6 col-lg-4 course-item" data-category="data-science">
+                    <div class="course-card">
+                        <div class="course-image">
+                            <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=500" alt="Data Science">
+                            <span class="course-badge bestseller">BESTSELLER</span>
+                        </div>
+                        <div class="course-info">
+                            <span class="course-category">Data Science</span>
+                            <h3><a href="#">Data Science & Machine Learning Masterclass</a></h3>
+                            <div class="instructor-info">
+                                <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Instructor">
+                                <span>Prof. Sarah Wilson</span>
+                            </div>
+                            <div class="course-meta">
+                                <span><i class="far fa-clock"></i> 48 hours</span>
+                                <span><i class="far fa-file-video"></i> 320 lectures</span>
+                            </div>
+                            <div class="rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <span>(5.0) 98,765 students</span>
+                            </div>
+                            <div class="price-section">
+                                <div>
+                                    <span class="current-price">₹4,999</span>
+                                    <span class="original-price">₹15,999</span>
+                                </div>
+                                <span class="discount">69% OFF</span>
+                            </div>
+                            <button class="btn-enroll">Enroll Now</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Course Card 3 - UI/UX Design -->
+                <div class="col-md-6 col-lg-4 course-item" data-category="design">
+                    <div class="course-card">
+                        <div class="course-image">
+                            <img src="https://images.unsplash.com/photo-1586717791821-3f44a563fa4c?w=500" alt="UI/UX Design">
+                            <span class="course-badge new">NEW</span>
+                        </div>
+                        <div class="course-info">
+                            <span class="course-category">Design</span>
+                            <h3><a href="#">Complete UI/UX Design Course - Figma & Adobe XD</a></h3>
+                            <div class="instructor-info">
+                                <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Instructor">
+                                <span>Priya Sharma</span>
+                            </div>
+                            <div class="course-meta">
+                                <span><i class="far fa-clock"></i> 32 hours</span>
+                                <span><i class="far fa-file-video"></i> 280 lectures</span>
+                            </div>
+                            <div class="rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                                <span>(4.8) 45,321 students</span>
+                            </div>
+                            <div class="price-section">
+                                <div>
+                                    <span class="current-price">₹2,999</span>
+                                    <span class="original-price">₹8,999</span>
+                                </div>
+                                <span class="discount">67% OFF</span>
+                            </div>
+                            <button class="btn-enroll">Enroll Now</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Course Card 4 - Digital Marketing -->
+                <div class="col-md-6 col-lg-4 course-item" data-category="marketing">
+                    <div class="course-card">
+                        <div class="course-image">
+                            <img src="https://images.unsplash.com/photo-1557838923-2985c318be48?w=500" alt="Digital Marketing">
+                            <span class="course-badge hot">HOT</span>
+                        </div>
+                        <div class="course-info">
+                            <span class="course-category">Marketing</span>
+                            <h3><a href="#">Digital Marketing Masterclass - 12 Courses in 1</a></h3>
+                            <div class="instructor-info">
+                                <img src="https://randomuser.me/api/portraits/men/75.jpg" alt="Instructor">
+                                <span>Rahul Verma</span>
+                            </div>
+                            <div class="course-meta">
+                                <span><i class="far fa-clock"></i> 42 hours</span>
+                                <span><i class="far fa-file-video"></i> 380 lectures</span>
+                            </div>
+                            <div class="rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <span>(4.9) 67,890 students</span>
+                            </div>
+                            <div class="price-section">
+                                <div>
+                                    <span class="current-price">₹3,999</span>
+                                    <span class="original-price">₹11,999</span>
+                                </div>
+                                <span class="discount">67% OFF</span>
+                            </div>
+                            <button class="btn-enroll">Enroll Now</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Course Card 5 - Python Programming -->
+                <div class="col-md-6 col-lg-4 course-item" data-category="development">
+                    <div class="course-card">
+                        <div class="course-image">
+                            <img src="https://images.unsplash.com/photo-1526379095098-d400fd0bf935?w=500" alt="Python">
+                            <span class="course-badge bestseller">BESTSELLER</span>
+                        </div>
+                        <div class="course-info">
+                            <span class="course-category">Development</span>
+                            <h3><a href="#">Python for Data Science and Machine Learning</a></h3>
+                            <div class="instructor-info">
+                                <img src="https://randomuser.me/api/portraits/men/42.jpg" alt="Instructor">
+                                <span>Dr. Ankit Patel</span>
+                            </div>
+                            <div class="course-meta">
+                                <span><i class="far fa-clock"></i> 38 hours</span>
+                                <span><i class="far fa-file-video"></i> 310 lectures</span>
+                            </div>
+                            <div class="rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <span>(4.9) 156,432 students</span>
+                            </div>
+                            <div class="price-section">
+                                <div>
+                                    <span class="current-price">₹3,499</span>
+                                    <span class="original-price">₹10,999</span>
+                                </div>
+                                <span class="discount">68% OFF</span>
+                            </div>
+                            <button class="btn-enroll">Enroll Now</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Course Card 6 - Business -->
+                <div class="col-md-6 col-lg-4 course-item" data-category="business">
+                    <div class="course-card">
+                        <div class="course-image">
+                            <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=500" alt="Business">
+                            <span class="course-badge new">NEW</span>
+                        </div>
+                        <div class="course-info">
+                            <span class="course-category">Business</span>
+                            <h3><a href="#">Business Analytics & Intelligence Masterclass</a></h3>
+                            <div class="instructor-info">
+                                <img src="https://randomuser.me/api/portraits/women/23.jpg" alt="Instructor">
+                                <span>Neha Gupta</span>
+                            </div>
+                            <div class="course-meta">
+                                <span><i class="far fa-clock"></i> 28 hours</span>
+                                <span><i class="far fa-file-video"></i> 210 lectures</span>
+                            </div>
+                            <div class="rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                                <span>(4.6) 23,456 students</span>
+                            </div>
+                            <div class="price-section">
+                                <div>
+                                    <span class="current-price">₹2,999</span>
+                                    <span class="original-price">₹7,999</span>
+                                </div>
+                                <span class="discount">62% OFF</span>
+                            </div>
+                            <button class="btn-enroll">Enroll Now</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Course Card 7 - Photography -->
+                <div class="col-md-6 col-lg-4 course-item" data-category="photography">
+                    <div class="course-card">
+                        <div class="course-image">
+                            <img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=500" alt="Photography">
+                            <span class="course-badge hot">HOT</span>
+                        </div>
+                        <div class="course-info">
+                            <span class="course-category">Photography</span>
+                            <h3><a href="#">Professional Photography Masterclass</a></h3>
+                            <div class="instructor-info">
+                                <img src="https://randomuser.me/api/portraits/men/22.jpg" alt="Instructor">
+                                <span>Vikram Singh</span>
+                            </div>
+                            <div class="course-meta">
+                                <span><i class="far fa-clock"></i> 25 hours</span>
+                                <span><i class="far fa-file-video"></i> 180 lectures</span>
+                            </div>
+                            <div class="rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <span>(4.8) 34,567 students</span>
+                            </div>
+                            <div class="price-section">
+                                <div>
+                                    <span class="current-price">₹2,499</span>
+                                    <span class="original-price">₹6,999</span>
+                                </div>
+                                <span class="discount">64% OFF</span>
+                            </div>
+                            <button class="btn-enroll">Enroll Now</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Course Card 8 - Mobile Development -->
+                <div class="col-md-6 col-lg-4 course-item" data-category="development">
+                    <div class="course-card">
+                        <div class="course-image">
+                            <img src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=500" alt="Mobile Development">
+                            <span class="course-badge new">NEW</span>
+                        </div>
+                        <div class="course-info">
+                            <span class="course-category">Development</span>
+                            <h3><a href="#">Flutter & Dart - The Complete Guide</a></h3>
+                            <div class="instructor-info">
+                                <img src="https://randomuser.me/api/portraits/men/62.jpg" alt="Instructor">
+                                <span>Amit Kumar</span>
+                            </div>
+                            <div class="course-meta">
+                                <span><i class="far fa-clock"></i> 42 hours</span>
+                                <span><i class="far fa-file-video"></i> 350 lectures</span>
+                            </div>
+                            <div class="rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                                <span>(4.7) 56,789 students</span>
+                            </div>
+                            <div class="price-section">
+                                <div>
+                                    <span class="current-price">₹3,999</span>
+                                    <span class="original-price">₹11,999</span>
+                                </div>
+                                <span class="discount">67% OFF</span>
+                            </div>
+                            <button class="btn-enroll">Enroll Now</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pagination -->
+            <div class="pagination-custom">
+                <a href="#" class="page-link-custom active">1</a>
+                <a href="#" class="page-link-custom">2</a>
+                <a href="#" class="page-link-custom">3</a>
+                <a href="#" class="page-link-custom">4</a>
+                <a href="#" class="page-link-custom">5</a>
+                <a href="#" class="page-link-custom"><i class="fas fa-chevron-right"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white pt-5 pb-4 mt-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <div class="logo mb-3">
+                        <i class="fas fa-graduation-cap"></i>
+                        <span class="fw-bold fs-4">E-Learning Hub</span>
+                    </div>
+                    <p>Empowering learners through quality education.</p>
+                    <div class="social-links">
+                        <a href="#" class="text-white me-3"><i class="fab fa-facebook fa-lg"></i></a>
+                        <a href="#" class="text-white me-3"><i class="fab fa-twitter fa-lg"></i></a>
+                        <a href="#" class="text-white me-3"><i class="fab fa-linkedin fa-lg"></i></a>
+                        <a href="#" class="text-white"><i class="fab fa-instagram fa-lg"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h5>Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="index.html" class="text-white text-decoration-none">Home</a></li>
+                        <li><a href="courses.html" class="text-white text-decoration-none">Courses</a></li>
+                        <li><a href="about.html" class="text-white text-decoration-none">About Us</a></li>
+                        <li><a href="contact.html" class="text-white text-decoration-none">Contact</a></li>
+                        <li><a href="blog.html" class="text-white text-decoration-none">Blog</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h5>Categories</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="text-white text-decoration-none">Development</a></li>
+                        <li><a href="#" class="text-white text-decoration-none">Design</a></li>
+                        <li><a href="#" class="text-white text-decoration-none">Marketing</a></li>
+                        <li><a href="#" class="text-white text-decoration-none">Business</a></li>
+                        <li><a href="#" class="text-white text-decoration-none">Data Science</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 mb-4">
+                    <h5>Contact Info</h5>
+                    <ul class="list-unstyled">
+                        <li><i class="fas fa-map-marker-alt me-2"></i> 123 Education St, New Delhi</li>
+                        <li><i class="fas fa-phone me-2"></i> +91 98765 43210</li>
+                        <li><i class="fas fa-envelope me-2"></i> info@elearninghub.com</li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="bg-light">
+            <div class="text-center">
+                <p class="mb-0">&copy; 2024 E-Learning Hub. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Filter functionality
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const courseItems = document.querySelectorAll('.course-item');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Remove active class from all buttons
+                filterBtns.forEach(b => b.classList.remove('active'));
+                // Add active class to clicked button
+                btn.classList.add('active');
+
+                const filterValue = btn.getAttribute('data-filter');
+
+                courseItems.forEach(item => {
+                    if (filterValue === 'all' || item.getAttribute('data-category') === filterValue) {
+                        item.style.display = 'block';
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // Search functionality
+        const searchInput = document.getElementById('searchInput');
+        const searchBtn = document.getElementById('searchBtn');
+
+        function performSearch() {
+            const searchTerm = searchInput.value.toLowerCase();
+            
+            courseItems.forEach(item => {
+                const title = item.querySelector('h3 a').textContent.toLowerCase();
+                const category = item.querySelector('.course-category').textContent.toLowerCase();
+                
+                if (title.includes(searchTerm) || category.includes(searchTerm)) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+
+        if (searchBtn) {
+            searchBtn.addEventListener('click', performSearch);
+        }
+        if (searchInput) {
+            searchInput.addEventListener('keyup', (e) => {
+                if (e.key === 'Enter') {
+                    performSearch();
+                }
+            });
+        }
+
+        // Enroll button alert
+        const enrollBtns = document.querySelectorAll('.btn-enroll');
+        enrollBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                alert('Thank you for enrolling! Please login to continue.');
+            });
+        });
+
+        // Pagination click
+        const pageLinks = document.querySelectorAll('.page-link-custom');
+        pageLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                pageLinks.forEach(l => l.classList.remove('active'));
+                link.classList.add('active');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        });
+    </script>
+</body>
+</html>

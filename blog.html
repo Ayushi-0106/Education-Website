@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog - E-Learning Hub</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .blog-card {
+            transition: transform 0.3s;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+        .blog-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+        .category-badge {
+            background: #667eea;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            display: inline-block;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg bg-white shadow-sm sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold text-primary" href="index.html">
+                <i class="fas fa-graduation-cap"></i> E-Learning Hub
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="courses.html">Courses</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About Us</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="blog.html">Blog</a></li>
+                </ul>
+                <div class="ms-3">
+                    <a href="login.html" class="btn btn-outline-primary btn-sm">Login</a>
+                    <a href="signup.html" class="btn btn-primary btn-sm ms-2">Sign Up</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="bg-primary text-white text-center py-5">
+        <div class="container">
+            <h1 class="display-4 fw-bold">Our Blog 📝</h1>
+            <p class="lead">Stay updated with the latest in education, technology, and career tips</p>
+        </div>
+    </section>
+
+    <!-- Blog Posts -->
+    <section class="py-5">
+        <div class="container">
+            <div class="row">
+                <!-- Blog Post 1 -->
+                <div class="col-md-4 mb-4">
+                    <div class="card blog-card h-100">
+                        <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=400" class="card-img-top" alt="Blog" style="height: 200px; object-fit: cover;">
+                        <div class="card-body">
+                            <span class="category-badge">Career Tips</span>
+                            <h5 class="card-title mt-3">Top 10 Skills You Need in 2024</h5>
+                            <p class="card-text text-muted">Discover the most in-demand skills that employers are looking for this year...</p>
+                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                <small class="text-muted"><i class="far fa-calendar"></i> Jan 15, 2024</small>
+                                <a href="#" class="btn btn-sm btn-outline-primary">Read More →</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Blog Post 2 -->
+                <div class="col-md-4 mb-4">
+                    <div class="card blog-card h-100">
+                        <img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?w=400" class="card-img-top" alt="Blog" style="height: 200px; object-fit: cover;">
+                        <div class="card-body">
+                            <span class="category-badge">Web Development</span>
+                            <h5 class="card-title mt-3">Getting Started with React JS</h5>
+                            <p class="card-text text-muted">A beginner's guide to learning React - the most popular JavaScript library...</p>
+                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                <small class="text-muted"><i class="far fa-calendar"></i> Jan 10, 2024</small>
+                                <a href="#" class="btn btn-sm btn-outline-primary">Read More →</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Blog Post 3 -->
+                <div class="col-md-4 mb-4">
+                    <div class="card blog-card h-100">
+                        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=400" class="card-img-top" alt="Blog" style="height: 200px; object-fit: cover;">
+                        <div class="card-body">
+                            <span class="category-badge">Data Science</span>
+                            <h5 class="card-title mt-3">Why Learn Data Science in 2024?</h5>
+                            <p class="card-text text-muted">Explore why data science is one of the most promising career paths today...</p>
+                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                <small class="text-muted"><i class="far fa-calendar"></i> Jan 5, 2024</small>
+                                <a href="#" class="btn btn-sm btn-outline-primary">Read More →</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Blog Post 4 -->
+                <div class="col-md-4 mb-4">
+                    <div class="card blog-card h-100">
+                        <img src="https://images.unsplash.com/photo-1515378960530-7c0da6231fb1?w=400" class="card-img-top" alt="Blog" style="height: 200px; object-fit: cover;">
+                        <div class="card-body">
+                            <span class="category-badge">Study Tips</span>
+                            <h5 class="card-title mt-3">How to Stay Motivated While Learning Online</h5>
+                            <p class="card-text text-muted">Tips and tricks to maintain focus and motivation during online learning...</p>
+                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                <small class="text-muted"><i class="far fa-calendar"></i> Dec 28, 2023</small>
+                                <a href="#" class="btn btn-sm btn-outline-primary">Read More →</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Blog Post 5 -->
+                <div class="col-md-4 mb-4">
+                    <div class="card blog-card h-100">
+                        <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=400" class="card-img-top" alt="Blog" style="height: 200px; object-fit: cover;">
+                        <div class="card-body">
+                            <span class="category-badge">Career</span>
+                            <h5 class="card-title mt-3">How to Build a Strong Portfolio</h5>
+                            <p class="card-text text-muted">Learn how to create a portfolio that helps you land your dream job...</p>
+                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                <small class="text-muted"><i class="far fa-calendar"></i> Dec 20, 2023</small>
+                                <a href="#" class="btn btn-sm btn-outline-primary">Read More →</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Blog Post 6 -->
+                <div class="col-md-4 mb-4">
+                    <div class="card blog-card h-100">
+                        <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=400" class="card-img-top" alt="Blog" style="height: 200px; object-fit: cover;">
+                        <div class="card-body">
+                            <span class="category-badge">Coding</span>
+                            <h5 class="card-title mt-3">VS Code Shortcuts That Save Time</h5>
+                            <p class="card-text text-muted">Boost your productivity with these essential VS Code shortcuts...</p>
+                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                <small class="text-muted"><i class="far fa-calendar"></i> Dec 15, 2023</small>
+                                <a href="#" class="btn btn-sm btn-outline-primary">Read More →</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pagination -->
+            <nav class="mt-5">
+                <ul class="pagination justify-content-center">
+                    <li class="page-item disabled"><a class="page-link" href="#">Previous</a></li>
+                    <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                    <li class="page-item"><a class="page-link" href="#">2</a></li>
+                    <li class="page-item"><a class="page-link" href="#">3</a></li>
+                    <li class="page-item"><a class="page-link" href="#">Next</a></li>
+                </ul>
+            </nav>
+        </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section class="bg-light py-5">
+        <div class="container text-center">
+            <h3 class="fw-bold">Subscribe to Our Newsletter</h3>
+            <p class="mb-4">Get the latest posts delivered right to your inbox</p>
+            <form class="row justify-content-center g-2">
+                <div class="col-md-4">
+                    <input type="email" class="form-control" placeholder="Your email address" required>
+                </div>
+                <div class="col-md-2">
+                    <button type="submit" class="btn btn-primary w-100">Subscribe</button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white pt-5 pb-3">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <h5><i class="fas fa-graduation-cap"></i> E-Learning Hub</h5>
+                    <p>Empowering learners through quality education.</p>
+                </div>
+                <div class="col-md-2 mb-4">
+                    <h5>Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="index.html" class="text-white text-decoration-none">Home</a></li>
+                        <li><a href="courses.html" class="text-white text-decoration-none">Courses</a></li>
+                        <li><a href="about.html" class="text-white text-decoration-none">About</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <h5>Contact</h5>
+                    <p><i class="fas fa-envelope"></i> info@elearning.com</p>
+                    <p><i class="fas fa-phone"></i> +91 98765 43210</p>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <h5>Follow Us</h5>
+                    <a href="#" class="text-white me-3"><i class="fab fa-facebook fa-2x"></i></a>
+                    <a href="#" class="text-white me-3"><i class="fab fa-twitter fa-2x"></i></a>
+                    <a href="#" class="text-white me-3"><i class="fab fa
